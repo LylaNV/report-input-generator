@@ -1,6 +1,6 @@
 def gen_params(a: str, b: str) -> list[str]:
     """
-    This is just a stub to get you started. Please change anything to improve.
+    Return a list of unique lowercase strings common to the two inputs.
     """
 
     return list(set(split_into_words(a)) & set(split_into_words(b)))
