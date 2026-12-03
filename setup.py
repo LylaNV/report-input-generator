@@ -8,15 +8,13 @@ EMAIL = "james.westfall@neat.no"
 DESCRIPTION = "Works out the parameters for your report"
 REQUIRES_PYTHON = ">=3.10"
 
-INSTALL_REQUIRES = [
-    "pytest"
-    ]
+INSTALL_REQUIRES = ["pytest"]
 
 about = {}
 about["__version__"] = VERSION
 
 setup(
-   name=NAME,
+    name=NAME,
     version=about["__version__"],
     description=DESCRIPTION,
     author=AUTHOR,
