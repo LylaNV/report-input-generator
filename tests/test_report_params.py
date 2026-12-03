@@ -6,7 +6,8 @@ from reportinput.report_params import split_into_words
 
 class TestSplitIntoWords:
     """
-    Unit tests for split_into_words: lowercasing and spiliting based on delimiters
+    Unit tests for split_into_words: lowercasing and splitting based
+    on supported delimiters
     """
 
     @pytest.mark.parametrize(
@@ -16,9 +17,9 @@ class TestSplitIntoWords:
             ("FROG"),
             ("FrOg"),
         ],
-        ids=["lowercase", "upercase", "mixed_cases"],
+        ids=["lowercase", "uppercase", "mixed_case"],
     )
-    def test_convert_to_lowercase(self, input_string):
+    def test_convert_input_to_lowercase(self, input_string):
         assert split_into_words(input_string) == ["frog"]
 
     @pytest.mark.parametrize(
@@ -27,42 +28,38 @@ class TestSplitIntoWords:
             ("apple cat"),
             ("apple\ncat"),
             ("apple\tcat"),
-            ("apple\vcat"),
-            ("apple\n\t\vcat"),
-        ],
-        ids=["space", "newline", "tab", "vertical_tab", "mixed_witespace"],
-    )
-    def test_split_on_various_whitespace(self, input_string):
-        assert split_into_words(input_string) == ["apple", "cat"]
-
-    @pytest.mark.parametrize(
-        "input_string",
-        [
-            ("apple cat"),
             ("apple,cat"),
             ("apple:cat"),
             ("apple;cat"),
-            ("apple;:,\n\t\vcat"),
+            ("apple ;:,\n\tcat"),
         ],
-        ids=["whitespace", "comma", "colon", "semiclolon", "mixed_delimiters"],
+        ids=["space", "newline", "tab", "comma", "colon", "semicolon", "mixed_delimiters"],
     )
-    def test_split_on_each_delimiter(self, input_string):
+    def test_split_on_supported_delimiter(self, input_string):
         assert split_into_words(input_string) == ["apple", "cat"]
 
     @pytest.mark.parametrize(
         "input_string",
         [
-            (""),
-            (" "),
-            (",, \n \v : ; "),
+            ("uio.no"),
+            ("well-known"),
+            ("liliput@uio"),
         ],
+        ids=["period", "hyphen", "at_sign"],
     )
-    def test_empty_and_delimiter_only_input(self, input_string):
-        assert split_into_words(input_string) == []
+    def test_do_not_split_on_unsupported_delimiter(self, input_string):
+        assert split_into_words(input_string) == [input_string]
 
-    def test_complicated_input(self):
+    def test_return_empty_list_for_empty_input(self):
+        assert split_into_words("") == []
+
+    def test_return_empty_list_for_delimiter_only_input(self):
+        assert split_into_words("\n, : , ; ,, :\t") == []
+
+    def test_handles_mixed_input(self):
         """
-        complecated input: mixed-delimites, mixed lowercase and uppercase, repeated delimiters
+        complicated input: mixed-delimiters, mixed lowercase and uppercase,
+        repeated delimiters
         """
         assert split_into_words(" \ndog cat,,,fIsh\vapple: CAKE :  ") == [
             "dog",
