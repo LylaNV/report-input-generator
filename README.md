@@ -19,10 +19,10 @@ Example
 Given the following inputes:
 
 **Input 1**:
+
     "Dog,caTfish,Frog,FIsh,apple  ,    Monkey,appLe,fox"
 
 **Input 2**:
-And another input like:
 
     "Frog  apple    fox cat fish fish"
 
