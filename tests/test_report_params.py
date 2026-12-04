@@ -9,6 +9,22 @@ class TestSplitIntoWords:
     on supported delimiters
     """
 
+    def test_return_empty_list_for_empty_input(self):
+        assert split_into_words("") == []
+
+    @pytest.mark.parametrize(
+        "input_string",
+        [
+            None,
+            123,
+            ["apple"],
+        ],
+        ids=["none", "number", "list"],
+    )
+    def test_raise_type_error_for_non_string_input(self, input_string):
+        with pytest.raises(TypeError):
+            split_into_words(input_string)
+
     @pytest.mark.parametrize(
         "input_string",
         [
@@ -50,9 +66,6 @@ class TestSplitIntoWords:
     )
     def test_do_not_split_on_unsupported_delimiter(self, input_string):
         assert split_into_words(input_string) == [input_string]
-
-    def test_return_empty_list_for_empty_input(self):
-        assert split_into_words("") == []
 
     def test_return_empty_list_for_delimiter_only_input(self):
         assert split_into_words("\n, : , ; ,, :\t") == []
@@ -100,6 +113,20 @@ class TestGenParams:
     )
     def test_return_empty_for_empty_inputs(self, string1, string2):
         assert gen_params(string1, string2) == []
+
+    @pytest.mark.parametrize(
+        "string1, string2",
+        [
+            (None, "apple"),
+            ("apple", None),
+            (123, "apple"),
+            (["apple"], "apple"),
+        ],
+        ids=["first_none", "second_none", "first_number", "list"],
+    )
+    def test_raise_type_error_for_conditions_with_non_string_input(self, string1, string2):
+        with pytest.raises(TypeError):
+            gen_params(string1, string2)
 
     @pytest.mark.parametrize(
         "string1, string2",
