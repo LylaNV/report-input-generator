@@ -21,10 +21,7 @@ Example
 ```python
 from reportinput.report_params import gen_params
 
-gen_params(
-    "Dog,caTfish,Frog,FIsh,apple  ,    Monkey,appLe,fox",
-    "Frog  apple    fox cat fish fish"
-)
+gen_params("Dog,caTfish,Frog,FIsh,apple  ,    Monkey,appLe,fox", "Frog  apple    fox cat fish fish")
 # ["apple", "fish", "fox", "frog"] (in any order)
 ```
 
