@@ -37,7 +37,7 @@ From this folder, install the `reportinput` Python package using the following `
 
 ```bash
 pip install -e .
-```bash
+```
 
 Running the tests
 ---------------
