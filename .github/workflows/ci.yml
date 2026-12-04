@@ -7,6 +7,9 @@ on:
       - "src/**"
       - "tests/**"
       - ".github/workflows/ci.yml"
+      - "setup.cfg"
+      - "setup.py"
+      - "pyproject.toml"
   pull_request:
     branches: [main]
 
@@ -24,16 +27,19 @@ jobs:
           python-version: "3.15"
           cache: pip
 
-      - name: Install ruff
+      - name: Install ruff and mypy
         run: |
           python -m pip install --upgrade pip
-          pip install ruff
+          pip install ruff mypy
 
       - name: Check code style and errors
         run: ruff check .
 
       - name: Check formatting
         run: ruff format --check .
+
+      - name: Check types
+        run: mypy src
 
   test:
     name: Test
@@ -51,7 +57,7 @@ jobs:
       - name: Install package and test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e . pytest
+          pip install -e .
 
       - name: Run tests
         run: pytest -v
