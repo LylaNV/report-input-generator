@@ -35,7 +35,9 @@ Installation
 
 From this folder, install the `reportinput` Python package using the following `pip` command:
 
-    pip install -e .
+```bash
+pip install -e .
+```bash
 
 Running the tests
 ---------------
@@ -43,7 +45,7 @@ Running the tests
 The installation step also installs pytest. Run the tests from the project folder:
 
 ```bash
-    pytest -v
+pytest -v
 ```
 The tests are in `tests/test_report_params.py`, in two groups:
 - `TestSplitIntoWords` checks how a string is split into lowecase words.
@@ -55,10 +57,10 @@ Linting and formatting
 The code is checked with ruff for style and errors, and with mypy for types:
 
 ```bash
-    pip install ruff mypy
-    ruff check .
-    ruff format --check .
-    mypy src
+pip install ruff mypy
+ruff check .
+ruff format --check .
+mypy src
 ```
 Ruff is configured in `pyproject.toml`, and mypy in `setup.cfg`.
 
