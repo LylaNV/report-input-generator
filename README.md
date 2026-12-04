@@ -7,11 +7,16 @@ This is a Python application for generating report inputs.
 Description
 ---------------
 
-The application processes two strings with potentially different delimiters and identifies their common elements. The report generation itself is outside the scope of this application.
+This application finds the common elements in two delimited strings, as input parameters for report generation.
+Generating the report itself is outside the scope of this application.
 
-It returns the common elements as a list of unique, lowercase strings. Matching is case-insensitive, and partial matches are not included (e.g., "pineapple" and "apple" are not considered a match).
-
-The supported delimiters are whitespace, commas, semicolons, and colons.
+- **Delimiters:** whitespace, commas, semicolons and colons.
+  They can be mixed and repeated within the same input. Other
+  characters, such as `.`, `-` and `@`, are treated as part of a word.
+- **Matching** is case-insensitive on whole words, so `apple` does not
+  match `pineapple`.
+- **Output** is a list of unique, lowercase strings. The order is not
+  guaranteed.
 
 Example
 ---------------
