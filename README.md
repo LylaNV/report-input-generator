@@ -10,13 +10,10 @@ Description
 This application finds the common elements in two delimited strings, as input parameters for report generation.
 Generating the report itself is outside the scope of this application.
 
-- **Delimiters:** whitespace, commas, semicolons and colons.
-  They can be mixed and repeated within the same input. Other
-  characters, such as `.`, `-` and `@`, are treated as part of a word.
-- **Matching** is case-insensitive on whole words, so `apple` does not
-  match `pineapple`.
-- **Output** is a list of unique, lowercase strings. The order is not
-  guaranteed.
+- **Delimiters** are whitespace, commas, semicolons and colons. They can be mixed and repeated within the same input.
+  Other characters, such as `.`, `-` and `@`, are treated as part of a word.
+- **Matching** is case-insensitive and on whole words only, so `apple` does not match `pineapple`.
+- **Output** is a list of unique, lowercase strings. The order is not guaranteed.
 
 Example
 ---------------
